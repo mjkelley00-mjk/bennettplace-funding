@@ -20,10 +20,16 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue"
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;color:var(--navy)}
 h2{font-family:Archivo,Inter,sans-serif;font-stretch:108%;font-weight:700;font-size:22px;line-height:1.2;margin:0 0 12px}
-.lead{font-size:17px;max-width:70ch;margin:0;color:var(--ink)}
-.keys{list-style:none;margin:6px 0 16px;padding:12px 16px;max-width:78ch;background:var(--goldbg);border:1px solid var(--gold);border-left-width:5px;border-radius:6px;display:grid;gap:8px;font-size:16px;line-height:1.4;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;counter-reset:st;font-size:16px;line-height:1.5;color:var(--ink)}
+.steps li{counter-increment:st;border-top:3px solid var(--navy);padding-top:8px}
+.steps .sh{display:block;font:700 13px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.steps .sh::before{content:counter(st) " \00B7  "}
+.lead{font-size:17px;margin:16px 0 0;color:var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.keys{list-style:none;margin:6px 0 22px;padding:14px 18px;background:var(--goldbg);border:1px solid var(--gold);border-left-width:5px;border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:16px;line-height:1.4;color:var(--ink)}
 .keys li{padding-left:22px;position:relative}.keys li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:10px;border-radius:2px;background:var(--gold)}
 .keys b{color:var(--navy)}
+@media(max-width:860px){.keys{grid-template-columns:minmax(0,1fr);gap:8px}}
 #finding{font-weight:600}
 .top{margin-top:26px}
 .ctl{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px}
@@ -191,7 +197,8 @@ tr.tot td{font-weight:700;border-top:2px solid var(--navyfill);border-bottom:0}
 <div class="band"><div class="wrap">
   <h1>Bennett Place: Construction Funding Options</h1>
   <ul class="keys"><li><b>The contractor carries the retainage.</b> The general contractor, a joint venture of Summit Design &amp; Build and D. Jones Construction, has agreed to carry its 10% retainage until the City’s final release.</li><li><b>Equity increased from $100,000 to $150,000.</b> Ownership is putting $150,000 into the escrow at closing: $100,000 for FF&amp;E and $50,000 toward contingency.</li><li><b>CIC extension indicated.</b> CIC has indicated it will extend the $670,000 note due October 2027 if the funding increase is approved; CCLF’s term sheet for permanent financing is the backup.</li><li><b>Escrow option elected.</b> 7051 LLC is electing the escrow option in the Redevelopment Agreement.</li></ul>
-  <p class="lead">At closing, a Construction Escrow opens with the City’s reimbursement of approved costs already paid (acquisition and predevelopment), put back in as working capital and contingency, <span id="leadWow">the $500,000 W.O.W. grant, </span>and $150,000 of new equity from ownership. After that, each month’s invoices are submitted to the City for approval, the City pays them into the escrow less 10%, and the title company pays the contractor. The City’s payments before completion stop at 90% of its funds, and the escrow’s opening deposit carries the last invoices. The 10% held back is the contractor’s retainage, held by the City until the certificate of completion; the City’s final release, with the escrow’s remaining balance, then pays it in full. <span id="finding"></span></p>
+  <ol class="steps"><li><span class="sh">At closing</span>A Construction Escrow opens with the City’s reimbursement of approved costs already paid (acquisition and predevelopment), put back in as working capital and contingency, <span id="leadWow">the $500,000 W.O.W. grant, </span>and $150,000 of new equity from ownership.</li><li><span class="sh">Each month</span>Invoices are submitted to the City for approval. The City pays them into the escrow less 10%, and the title company pays the contractor.</li><li><span class="sh">Completion</span>The City’s payments before completion stop at 90% of its funds, and the escrow’s opening deposit carries the last invoices. The 10% held back is the contractor’s retainage, held by the City until the certificate of completion; the City’s final release, with the escrow’s remaining balance, then pays it in full.</li></ol>
+  <p class="lead"><span id="finding"></span></p>
 </div></div>
 
 <div class="ctlbar"><div class="wrap cb" id="ctl">
