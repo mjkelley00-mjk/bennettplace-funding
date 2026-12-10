@@ -83,6 +83,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .userow #useOut{font-weight:600;color:var(--navy);min-width:248px}
 .userow.off label,.userow.off input{opacity:.4}.userow input:disabled{cursor:not-allowed}
 .userow #needV{font-weight:600;color:var(--mute);min-width:306px}.userow #needV .ff{color:var(--keepc)}
+[hidden]{display:none!important}
 .ah .aloan{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}
 .ah .lbig{font-family:Archivo,Inter,sans-serif;font-stretch:108%;font-weight:800;font-size:clamp(20px,2.4vw,27px);line-height:1.1;color:var(--loanc);white-space:nowrap}
 .ah .lsm{font-size:14px;color:var(--ink)}
@@ -190,8 +191,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--navyfill);border-bottom:0}
 
 <div class="ctlbar"><div class="wrap cb" id="ctl">
   <div class="wowbox"><span class="cl">W.O.W. grant ($500,000)</span><div class="seg big" data-k="wow"><button type="button" data-v="1">With W.O.W.</button><button type="button" data-v="0">Without W.O.W.</button></div>
-    <span class="cl" style="margin-top:12px">City increase as</span><div class="seg big lm" data-k="lmode"><button type="button" data-v="0">Grant increase</button><button type="button" data-v="1">Deferred loan</button><button type="button" data-v="2">Blend</button></div>
-    <span class="cl" style="margin-top:12px">Equity at closing</span><div class="seg big lm2" data-k="eq"><button type="button" data-v="100000">$100,000</button><button type="button" data-v="150000">$150,000</button></div></div>
+    <span class="cl" style="margin-top:12px">City increase as</span><div class="seg big lm" data-k="lmode"><button type="button" data-v="0">Grant increase</button><button type="button" data-v="1">Deferred loan</button><button type="button" data-v="2">Blend</button></div></div>
   <div class="askbox">
     <div class="ah"><span class="k">Requested increase</span><b id="askBig"></b><span id="askNet" class="net"></span><span id="askSub"></span><span id="askLoan" class="aloan" hidden></span></div>
     <div class="abar" id="abar"></div>
@@ -271,10 +271,10 @@ tr.tot td{font-weight:700;border-top:2px solid var(--navyfill);border-bottom:0}
 <div class="band" style="padding-top:0"><div class="wrap notes">
   <div><h2>What the versions mean</h2>
   <p><b>Contingency</b> ($282,694) is in the budget and held in the escrow as an ownership reserve from the $927,062 reimbursement, spent last. It goes to hard costs first, which the City reimburses like any other cost. The remainder can pay approved FF&amp;E from the escrow (equity, not City funds), and the rest comes off the City’s final payment. The two sliders at the top set the split.</p>
-  <p><b>Equity</b> ($100,000 or $150,000) is deposited into the escrow at closing as a budget source. The budget allocates $100,000 of it to FF&amp;E, which City funds can’t pay; Exhibit G would list FF&amp;E as an approved escrow use. With $150,000, the other $50,000 goes to contingency first, and any not needed reduces the City’s final payment. The reimbursement of approved prior spending is paid in full at closing and committed to the project.</p>
+  <p><b>Equity</b> ($150,000) is deposited into the escrow at closing as a budget source. The budget allocates $100,000 of it to FF&amp;E, which City funds can’t pay; Exhibit G would list FF&amp;E as an approved escrow use. The other $50,000 goes to contingency first, and any not needed reduces the City’s final payment. The reimbursement of approved prior spending is paid in full at closing and committed to the project.</p>
   <p><b>W.O.W. not available</b> assumes the City award covers the $500,000 the W.O.W. grant would have put in the escrow at closing.</p></div>
   <div>
-  <p class="small">Basis: Summit Design &amp; Build schedule of values dated 11/5/2026 ($3,637,743 price, less $69,365 of pre-construction already paid); architect, insurance and legal with a soft-cost contingency; equity deposited at closing: $100,000 allocated to FF&amp;E in the budget, which the DPD award cannot fund, and in the $150,000 version $50,000 toward contingency. Total project cost is the Exhibit B budget of 11/11/2026, updated for the September 2026 loan interest ($5,910,506). Monthly City reimbursements are modeled one month after each escrow payment, up to 90% of the award; the final 10% two months after the certificate of completion. The $500,000 of DCEO-reimbursable equipment is financed outside the escrow. Contingency is assumed spent in step with the contractor’s billings. Prepared by 7051 LLC, December 2026. All amounts and terms are subject to City approval.</p></div>
+  <p class="small">Basis: Summit Design &amp; Build schedule of values dated 11/5/2026 ($3,637,743 price, less $69,365 of pre-construction already paid); architect, insurance and legal with a soft-cost contingency; $150,000 of equity deposited at closing: $100,000 allocated to FF&amp;E in the budget, which the DPD award cannot fund, and $50,000 toward contingency. Total project cost is the Exhibit B budget of 11/11/2026, updated for the September 2026 loan interest ($5,910,506). Monthly City reimbursements are modeled one month after each escrow payment, up to 90% of the award; the final 10% two months after the certificate of completion. The $500,000 of DCEO-reimbursable equipment is financed outside the escrow. Contingency is assumed spent in step with the contractor’s billings. Prepared by 7051 LLC, December 2026. All amounts and terms are subject to City approval.</p></div>
 </div></div>
 
 <div class="tip" id="tip" hidden></div>
@@ -341,7 +341,7 @@ function showTip(e){const t=e.target.closest&&e.target.closest('[data-tip]');if(
   const parts=t.dataset.tip.split('|');tip.replaceChildren();parts.forEach((p,i)=>{const el=document.createElement(i===0&&parts.length>1?'b':'div');el.textContent=p;tip.appendChild(el)});
   tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
 document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
-const DEF={wow:1,cmode:'award',use:1,slow:0,hold:0,keep:0,eqsep:0,ofirst:0,reserve:1,ffePct:0,lmode:0,lshare:0.5,lpo:0,eq:100000};
+const DEF={wow:1,cmode:'award',use:1,slow:0,hold:0,keep:0,eqsep:0,ofirst:0,reserve:1,ffePct:0,lmode:0,lshare:0.5,lpo:0,eq:150000};
 let S={...DEF};
 const $=id=>document.getElementById(id);
 const f=v=>'$'+Math.round(v).toLocaleString('en-US');
