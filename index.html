@@ -164,8 +164,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 .sbar{position:relative;display:flex;height:44px;border-radius:4px;overflow:visible;margin-top:22px}
 .sbar>div{height:100%;border-right:2px solid var(--bg)}
-.sbar .cap{position:absolute;top:-22px;bottom:-6px;border-left:2px dashed var(--red);border-right:0;height:auto}
-.sbar .cap span{position:absolute;top:0;left:auto;right:6px;font-size:13px;font-weight:700;color:var(--red);white-space:nowrap}
+.sbar .cap{position:absolute;top:-22px;bottom:-6px;border-left:2px dashed var(--navy);border-right:0;height:auto}
+.sbar .cap.over{border-left-color:var(--red)}.sbar .cap.over span{color:var(--red)}
+.sbar .cap span{position:absolute;top:0;left:auto;right:6px;font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
 .sleg{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px 18px;margin-top:12px;font-size:14px}
 .sleg .pc{display:block;font-size:13px;color:var(--mute)}
 .sleg b{display:block;white-space:nowrap;font-family:Archivo,Inter,sans-serif;font-size:20px;font-weight:800;color:var(--navy)}
@@ -421,7 +422,7 @@ function share(r){
   const ln=r.ask*(S.lmode?(S.lmode===1?1:S.lshare):0), gr=r.award-ln;
   const parts=[[ln>0.5?'City grant':'City award (grant)',gr,'var(--navyfill)'],['City loan (deferred)',ln,'var(--loanc)'],['Equity and loans',own,'var(--gold)'],['W.O.W.',r.wow,'#5d7fa8'],['DCEO',DCEO,'#9db3cf']].filter(x=>x[1]>0);
   $('shareH').textContent=`Who pays for the project: the City grant share is ${(gr/r.tpc*100).toFixed(1)}%, under the 75% limit on City grant funds`;
-  $('sbar').innerHTML=parts.map(([n,v,c])=>`<div style="width:${(v/r.tpc*100).toFixed(3)}%;background:${c}" data-tip="${ta(n+': '+f(v)+' ('+(v/r.tpc*100).toFixed(1)+'%)')}"></div>`).join('')+`<div class="cap" style="left:75%"><span>75% limit (grant funds)</span></div>`;
+  $('sbar').innerHTML=parts.map(([n,v,c])=>`<div style="width:${(v/r.tpc*100).toFixed(3)}%;background:${c}" data-tip="${ta(n+': '+f(v)+' ('+(v/r.tpc*100).toFixed(1)+'%)')}"></div>`).join('')+`<div class="cap${gr>0.75*r.tpc+0.5?' over':''}" style="left:75%"><span>75% limit (grant funds)</span></div>`;
   $('sleg').innerHTML=parts.map(([n,v,c])=>`<div><i class="sw" style="background:${c}"></i>${n}<b>${f(v)}</b><span class="pc">${(v/r.tpc*100).toFixed(1)}% of total project cost</span></div>`).join('');
   $('shareNote').textContent=`Total project cost ${f(r.tpc)} (Exhibit B budget). `+(gr>0.75*r.tpc+0.5?`City grant funds would exceed 75%, so ${f(gr-0.75*r.tpc)} of added equity is deposited into the escrow at closing.`:`City grant funds stay under 75%${ln>0.5?' (the City loan sits outside the limit)':''}, so no added equity is needed; if they did not, the difference would be deposited into the escrow at closing as added equity. Equity and loans include approved prior spending, financing costs and the ${f(r.equity)} of new equity deposited into the escrow at closing${r.equity>EQ+0.5?` (${f(EQ)} for FF&E in the budget, ${f(r.equity-EQ)} toward contingency)`:', allocated to FF&E in the budget'}.`);
 }
